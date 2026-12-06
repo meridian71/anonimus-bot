@@ -14,6 +14,30 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   - Questioners send questions via the bot; the bot forwards them to the group.
   - The specialist replies; the bot forwards the reply to the corresponding questioner.
   - The user provides Telegram IDs of the questioners and the group ID.
+- Allowed questioner content types:
+  - Text questions.
+  - Voice messages.
+  - Media.
+  - Files / documents.
+  - Forwarded messages.
+  - Questioner clarifications on a received answer are forwarded to the group as replies to the original answer.
+- Group behavior:
+  - Group participants can communicate with each other.
+  - Anyone in the group can answer a bot question.
+  - Ordinary group chatter is not forwarded to questioners.
+  - Only replies to a bot's specific question message are routed to the questioner.
+  - `SPECIALIST_ID` is not required.
+- Answer behavior:
+  - Answers can be text, voice messages, media, files, or forwarded content.
+  - Text answers are checked for spelling and punctuation before delivery.
+  - Answer recipients receive answers in private from the bot.
+  - Bot display name is set to `Виктория Викторовна`.
+  - Questioners can reply to a received answer; clarification is forwarded to the group as a reply to the original answer.
+- Anonymity model:
+  - Anonymity applies only between questioners.
+  - Questioners must not see each other.
+  - All group members see the author of the question.
+  - Questioners can be added or removed.
 - Deepened prompt and expert review phase:
   - What a leading specialist would do beyond the initial request.
   - Most original source materials used instead of prepared information.
