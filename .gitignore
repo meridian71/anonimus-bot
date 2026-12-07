@@ -5,6 +5,8 @@ __pycache__/
 venv/
 .env
 gh_token.txt
+uppcoder_*
+*.ed25519
 data/
 *.egg-info/
 .pytest_cache/
