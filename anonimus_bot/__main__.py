@@ -33,6 +33,7 @@ async def main() -> None:
                 group_id=config.group_id,
                 questioners=questioners,
                 admin_ids=config.admin_ids,
+                superadmin_ids=config.superadmin_ids,
                 corrector=LanguageToolCorrector(
                     url=os.environ.get("LANGUAGE_TOOL_URL", "https://api.languagetool.org/v2/check"),
                 ),

@@ -8,6 +8,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- **Superadmin** support:
+  - `SUPERADMIN_IDS` numeric comma-separated Telegram IDs.
+  - Every received message in `GROUP_ID` is mirrored to each superadmin in private.
+  - Author header includes readable name / `@username` + numeric Telegram `id`.
+  - Text, voice, media, files, forwarded messages, commands, replies, and ordinary chatter are copied when Telegram permits; service messages may not be copyable.
+  - `copyMessage`, fallback `forwardMessage`; failures are sanitized and do not block normal routing.
+  - Superadmins receive group messages, not private messages; no extra content persistence/logging.
+  - Superadmins have admin rights for `/add_questioner`, `/remove_questioner`, `/list_questioners`.
 - Render Free keep-alive support:
   - Minimal `GET /health` HTTP server on `PORT` / `10000`.
   - `.github/workflows/keep-alive.yml` scheduled ping every 10 minutes.

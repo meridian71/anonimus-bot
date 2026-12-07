@@ -7,6 +7,7 @@ import logging
 from typing import Any
 
 from .corrector import AnswerCorrector, NoopCorrector
+from .formatting import author_display
 from .store import AnswerLink, AnswerStore, QuestionerStore, Thread, ThreadStore
 from .telegram import TelegramAPI, TelegramAPIError
 
@@ -24,12 +25,14 @@ class AnonimusBot:
         group_id: int,
         questioners: QuestionerStore,
         admin_ids: set[int] | None = None,
+        superadmin_ids: set[int] | None = None,
         corrector: AnswerCorrector | None = None,
     ) -> None:
         self.api = api
         self.group_id = int(group_id)
         self.questioners = questioners
         self.admin_ids = {int(x) for x in (admin_ids or set())}
+        self.superadmin_ids = {int(x) for x in (superadmin_ids or set())}
         self.corrector: AnswerCorrector = corrector or NoopCorrector()
         self.threads = ThreadStore()
         self.answer_links = AnswerStore()
@@ -111,12 +114,50 @@ class AnonimusBot:
         if chat_id != self.group_id:
             return
 
+        await self.forward_group_message_to_superadmins(message)
+
         text = message.get("text") or ""
         if isinstance(text, str) and text.startswith("/"):
             if await self.handle_admin_command(message):
                 return
 
         await self.handle_group_reply(message)
+
+    async def forward_group_message_to_superadmins(self, message: dict[str, Any]) -> None:
+        """Mirror every received group message to superadmins, naming the author."""
+        if not self.superadmin_ids:
+            return
+
+        try:
+            source_message_id = int(message["message_id"])
+        except (KeyError, TypeError, ValueError):
+            return
+
+        author = _format_group_author(message)
+        for superadmin_id in sorted(self.superadmin_ids):
+            try:
+                await self.api.send_message(
+                    chat_id=superadmin_id,
+                    text=f"Автор: {author}",
+                )
+                try:
+                    await self.api.copy_message(
+                        chat_id=superadmin_id,
+                        from_chat_id=self.group_id,
+                        message_id=source_message_id,
+                    )
+                except TelegramAPIError:
+                    await self.api.forward_message(
+                        chat_id=superadmin_id,
+                        from_chat_id=self.group_id,
+                        message_id=source_message_id,
+                    )
+            except TelegramAPIError as exc:
+                logger.warning(
+                    "Failed to mirror group message to superadmin id=%s: %s",
+                    superadmin_id,
+                    type(exc).__name__,
+                )
 
     async def forward_question(self, message: dict[str, Any]) -> None:
         user = message.get("from") or {}
@@ -321,13 +362,35 @@ class AnonimusBot:
         return True
 
     async def is_admin(self, user_id: int) -> bool:
-        if user_id in self.admin_ids:
+        if user_id in self.admin_ids or user_id in self.superadmin_ids:
             return True
         try:
             admins = await self.api.get_chat_administrators(self.group_id)
         except TelegramAPIError:
             return False
         return any(int((a.get("user") or {}).get("id", -1)) == user_id for a in admins)
+
+
+def _format_group_author(message: dict[str, Any]) -> str:
+    """Return readable author name plus a stable numeric Telegram ID."""
+    sender_chat = message.get("sender_chat")
+    if isinstance(sender_chat, dict) and sender_chat:
+        username = sender_chat.get("username")
+        title = sender_chat.get("title")
+        name = title if isinstance(title, str) and title else None
+        if name is None and isinstance(username, str) and username:
+            name = f"@{username}"
+        chat_id = sender_chat.get("id", "unknown")
+        return f"{name or 'unknown'} (id={chat_id})"
+
+    user = message.get("from") or {}
+    if not isinstance(user, dict):
+        user = {}
+    try:
+        user_id: int | str = int(user["id"])
+    except (KeyError, TypeError, ValueError):
+        user_id = "unknown"
+    return f"{author_display(user)} (id={user_id})"
 
 
 def _parse_command(text: str) -> tuple[str, str]:

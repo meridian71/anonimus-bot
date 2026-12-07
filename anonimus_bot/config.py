@@ -12,6 +12,7 @@ class Config:
     bot_token: str
     group_id: int
     admin_ids: set[int]
+    superadmin_ids: set[int]
     initial_questioner_ids: set[int]
     questioners_file: Path
 
@@ -23,6 +24,7 @@ class Config:
             bot_token=token,
             group_id=group_id,
             admin_ids=parse_id_set(os.environ.get("ADMIN_IDS", "")),
+            superadmin_ids=parse_id_set(os.environ.get("SUPERADMIN_IDS", "")),
             initial_questioner_ids=parse_id_set(os.environ.get("QUESTIONER_IDS", "")),
             questioners_file=Path(os.environ.get("QUESTIONERS_FILE", "data/questioners.json")),
         )

@@ -16,6 +16,7 @@ BOT_TOKEN=...        # from BotFather
 GROUP_ID=...         # group chat id, usually -100...
 QUESTIONER_IDS=...   # comma-separated Telegram user IDs
 ADMIN_IDS=...        # comma-separated IDs allowed to add/remove questioners
+SUPERADMIN_IDS=...   # comma-separated IDs receiving every group message + admin rights
 QUESTIONERS_FILE=data/questioners.json
 ```
 
@@ -37,7 +38,17 @@ Dynamic add/remove from the group by admins:
 /list_questioners
 ```
 
-Only group admins or IDs in `ADMIN_IDS` can manage the roster.
+Only group admins or IDs in `ADMIN_IDS` can manage the roster. IDs in `SUPERADMIN_IDS` can also manage it.
+
+## Superadmin: mirror every group message
+
+For each numeric ID in `SUPERADMIN_IDS`, every received group message in `GROUP_ID` is copied to the superadmin in private.  
+A header names the original author: readable name / `@username` + numeric Telegram `id`.  
+Text, voice, media, files, forwarded messages, commands, replies, and ordinary chatter are mirrored when Telegram permits copying; service messages may not be copyable.  
+Superadmins receive **group messages**, not private messages. Source contents are not written to bot persistence or logs.
+
+If `copyMessage` fails, the bot tries `forwardMessage`; if both fail, it logs only a sanitized error type. Failed mirroring does not block normal question/answer routing.  
+Superadmins also have admin rights for `/add_questioner`, `/remove_questioner`, `/list_questioners`.
 
 ## Answer routing
 
@@ -64,6 +75,7 @@ Free **Uppcoder Spark** is a permanently free tier: no expiry, no card, persiste
    QUESTIONERS_FILE=data/questioners.json
    QUESTIONER_IDS=
    ADMIN_IDS=
+   SUPERADMIN_IDS=
    LANGUAGE_TOOL_URL=https://api.languagetool.org/v2/check
    ```
 8. Add the bot to the Telegram group as admin. Manage questioners from group with `/add_questioner`, `/remove_questioner`, `/list_questioners`.
