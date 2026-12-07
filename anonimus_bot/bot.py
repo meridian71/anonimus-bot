@@ -16,6 +16,29 @@ logger = logging.getLogger(__name__)
 
 BOT_DISPLAY_NAME = "Виктория Викторовна"
 
+_CONTENT_KEYS = (
+    "text",
+    "caption",
+    "photo",
+    "voice",
+    "audio",
+    "video",
+    "video_note",
+    "document",
+    "animation",
+    "sticker",
+    "location",
+    "venue",
+    "contact",
+    "poll",
+    "dice",
+    "game",
+    "story",
+    "invoice",
+    "successful_payment",
+    "paid_media",
+)
+
 
 class AnonimusBot:
     def __init__(
@@ -115,7 +138,6 @@ class AnonimusBot:
             return
 
         await self.forward_group_message_to_superadmins(message)
-
         text = message.get("text") or ""
         if isinstance(text, str) and text.startswith("/"):
             if await self.handle_admin_command(message):
@@ -131,6 +153,9 @@ class AnonimusBot:
         try:
             source_message_id = int(message["message_id"])
         except (KeyError, TypeError, ValueError):
+            return
+
+        if not _has_visible_content(message):
             return
 
         author = _format_group_author(message)
@@ -369,6 +394,11 @@ class AnonimusBot:
         except TelegramAPIError:
             return False
         return any(int((a.get("user") or {}).get("id", -1)) == user_id for a in admins)
+
+
+def _has_visible_content(message: dict[str, Any]) -> bool:
+    """Return True when a group message carries user-visible content to mirror."""
+    return any(key in message for key in _CONTENT_KEYS)
 
 
 def _format_group_author(message: dict[str, Any]) -> str:

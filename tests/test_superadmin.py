@@ -174,6 +174,22 @@ class SuperadminTests(unittest.IsolatedAsyncioTestCase):
         self.assertFalse(any(item["chat_id"] == 777 for item in api.sent_messages))
         self.assertFalse(any(item["chat_id"] == 777 for item in api.copied_messages))
 
+    async def test_service_messages_are_not_mirrored(self) -> None:
+        api = FakeAPI()
+        with TemporaryDirectory() as tmp:
+            bot = make_bot(api, tmp)
+            await bot.handle_group_message(
+                {
+                    "message_id": 16,
+                    "chat": {"id": -100, "type": "supergroup"},
+                    "from": {"id": 123, "first_name": "Anna"},
+                    "new_chat_members": [{"id": 456, "first_name": "Bob"}],
+                }
+            )
+
+        self.assertEqual(api.sent_messages, [])
+        self.assertEqual(api.copied_messages, [])
+
     async def test_superadmin_is_admin(self) -> None:
         api = FakeAPI()
         with TemporaryDirectory() as tmp:

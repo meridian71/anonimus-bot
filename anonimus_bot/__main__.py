@@ -29,6 +29,9 @@ async def main() -> None:
         level=logging.INFO,
         format="%(asctime)s %(levelname)s %(name)s: %(message)s",
     )
+    # httpx logs request URLs at INFO level, which would leak the bot token.
+    for noisy in ("httpx", "httpcore"):
+        logging.getLogger(noisy).setLevel(logging.WARNING)
     config = Config.from_env()
     questioners = QuestionerStore(
         config.questioners_file,
