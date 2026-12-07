@@ -55,6 +55,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   - Bot forwards the question to the group.
   - Specialist replies via reply.
   - Bot forwards the answer to the questioner.
+- Deployment guidance:
+  - Recommended free always-on secure deployment: Oracle Cloud Always Free + Ubuntu + `systemd` + encrypted disk + root-only secrets.
+  - Dynamic questioner add/remove remains available from Telegram for group admins.
+  - Persistent server data is minimized to numeric Telegram IDs; `BOT_TOKEN` stays in environment/secrets.
+  - Optional self-hosted LanguageTool can keep spelling/punctuation correction inside your infrastructure.
 
 ### Changed
 
