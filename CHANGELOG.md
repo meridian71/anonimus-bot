@@ -27,6 +27,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   - `app.py` and `startup-app.sh` for Uppcoder/host startup.
   - Health server default port `8000` (`PORT` env supported).
   - `httpx`/`httpcore` logs set to WARNING to avoid leaking bot token in request URLs.
+  - Uppcoder deploy/restart can be driven via portal API token (`/api/stack_manager/*`, `/api/provisioning/.../source` pull).
 - Render Free keep-alive support:
   - Minimal `GET /health` HTTP server on `PORT` / `10000`.
   - `.github/workflows/keep-alive.yml` scheduled ping every 10 minutes.
