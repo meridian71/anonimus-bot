@@ -14,7 +14,7 @@ from .telegram import TelegramAPI, TelegramAPIError
 logger = logging.getLogger(__name__)
 
 
-BOT_DISPLAY_NAME = "Виктория Викторовна"
+BOT_DISPLAY_NAME = "Fin"
 
 _CONTENT_KEYS = (
     "text",
@@ -67,7 +67,7 @@ class AnonimusBot:
         logger.info("Started as @%s id=%s", me.get("username"), self.bot_id)
 
         # Telegram private-message sender is always the bot itself.
-        # Set bot display name to exactly "Виктория Викторовна"; no @username is added to message text.
+        # Set bot display name to exactly "Fin"; no @username is added to message text.
         try:
             await self.api.set_my_name(BOT_DISPLAY_NAME)
         except TelegramAPIError:
@@ -125,13 +125,26 @@ class AnonimusBot:
             if user_id in self.superadmin_ids:
                 await self.api.send_message(
                     chat_id=user_id,
-                    text="Привет, суперадмин. Я бот Виктория Викторовна. Буду присылать сюда сообщения из группы.",
+                    text=(
+                        "Привет, суперадмин. Я бот Fin.\n"
+                        "Буду присылать сюда сообщения из группы.\n\n"
+                        "Команды:\n"
+                        "/add_questioner <id>\n"
+                        "/remove_questioner <id>\n"
+                        "/list_questioners"
+                    ),
                 )
                 return
             if await self.is_admin(user_id):
                 await self.api.send_message(
                     chat_id=user_id,
-                    text="Привет. Вы админ бота Виктория Викторовна.",
+                    text=(
+                        "Привет. Вы админ бота Fin.\n\n"
+                        "Команды:\n"
+                        "/add_questioner <id>\n"
+                        "/remove_questioner <id>\n"
+                        "/list_questioners"
+                    ),
                 )
                 return
             if user_id in self.questioners:
@@ -141,6 +154,11 @@ class AnonimusBot:
                 )
                 return
             return
+
+        # Admin commands work in private chat (from the bot), not only in group.
+        if isinstance(text, str) and text.startswith("/") and await self.is_admin(user_id):
+            if await self.handle_admin_command(message):
+                return
 
         if user_id not in self.questioners:
             return
