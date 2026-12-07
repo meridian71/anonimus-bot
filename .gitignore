@@ -4,6 +4,7 @@ __pycache__/
 .venv/
 venv/
 .env
+gh_token.txt
 data/
 *.egg-info/
 .pytest_cache/
