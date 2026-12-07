@@ -43,7 +43,7 @@ Only group admins or IDs in `ADMIN_IDS` can manage the roster.
 
 A group member's answer must be a `reply` in the group to a message sent by the bot. The bot maps `group_message_id -> asker_id`, then delivers the answer to the questioner privately. Anyone in the group can answer a bot question. `SPECIALIST_ID` is not required.
 
-Text answers are checked for spelling and punctuation before delivery. The default corrector uses LanguageTool (`https://api.languagetool.org/v2/check`, `ru-RU`); if the service is unavailable, the original text is sent. Corrections are applied right-to-left using the first suggested replacement. Non-text answers are not spellchecked.
+Text answers are checked for spelling and punctuation before delivery. The default corrector uses LanguageTool (`https://api.languagetool.org/v2/check`, `ru-RU`); `LANGUAGE_TOOL_URL` can point to a self-hosted LanguageTool server. If the service is unavailable, the original text is sent. Corrections are applied right-to-left using the first suggested replacement. Non-text answers are not spellchecked.
 
 Answers can be text, voice messages, documents, photos, videos, audio, or forwarded files. Ordinary group communication and group participants' replies to each other are not forwarded to questioners; only replies to the bot's specific question messages are routed. Questioners can reply to a private answer with a clarification; it is forwarded to the group as a reply to the original answer.
 

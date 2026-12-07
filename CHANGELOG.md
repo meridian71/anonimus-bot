@@ -30,6 +30,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Answer behavior:
   - Answers can be text, voice messages, media, files, or forwarded content.
   - Text answers are checked for spelling and punctuation before delivery.
+  - `LANGUAGE_TOOL_URL` can point to a self-hosted LanguageTool server.
   - Answer recipients receive answers in private from the bot.
   - Bot display name is set to `Виктория Викторовна`.
   - Questioners can reply to a received answer; clarification is forwarded to the group as a reply to the original answer.
