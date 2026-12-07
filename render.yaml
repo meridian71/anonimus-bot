@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: anonimus-bot
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m anonimus_bot
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.6
+      - key: BOT_TOKEN
+        sync: false
+      - key: GROUP_ID
+        sync: false
+      - key: SUPERADMIN_IDS
+        sync: false
+      - key: ADMIN_IDS
+        sync: false
+      - key: QUESTIONER_IDS
+        sync: false
+      - key: QUESTIONERS_FILE
+        value: data/questioners.json
+      - key: LANGUAGE_TOOL_URL
+        value: https://api.languagetool.org/v2/check

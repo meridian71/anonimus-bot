@@ -66,8 +66,8 @@ Free **Uppcoder Spark** is a permanently free tier: no expiry, no card, persiste
 2. Confirm email.
 3. **Billing → Available Plans → Spark → Start free**.
 4. Create a **Blank** Python app / stack.
-5. Deploy this repository.
-6. Run / start command: `python -m anonimus_bot`.
+5. Deploy this repository: on the app card press **Connect** under repository, paste `https://github.com/meridian71/anonimus-bot`, pick branch `main`, add a GitHub token if the repository is private. **Pull** fetches new commits later.
+6. The repository contains `app.py` and `startup-app.sh`; either start command works (`python app.py` or `python -m anonimus_bot`). The health server listens on `PORT`, default `8000`.
 7. Set secrets:
    ```text
    BOT_TOKEN=...
@@ -81,6 +81,16 @@ Free **Uppcoder Spark** is a permanently free tier: no expiry, no card, persiste
 8. Add the bot to the Telegram group as admin. Manage questioners from group with `/add_questioner`, `/remove_questioner`, `/list_questioners`.
 
 Official no-credit-card checklist: `https://portal.uppcoder.com/guides/free-app-hosting-no-credit-card`.
+
+## Render Free deploy (one click)
+
+`render.yaml` describes a free Render Web Service. Sign in to Render with GitHub and open:
+
+```text
+https://render.com/deploy?repo=https://github.com/meridian71/anonimus-bot
+```
+
+Apply the blueprint, then fill the secret env vars when prompted: `BOT_TOKEN`, `GROUP_ID`, `SUPERADMIN_IDS`, `ADMIN_IDS`, `QUESTIONER_IDS`.
 
 ## Render Free keep-alive (sleep prevention, not persistence)
 

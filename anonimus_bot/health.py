@@ -30,9 +30,9 @@ class HealthRequestHandler(BaseHTTPRequestHandler):
 
 
 def start_health_server(port: int | None = None) -> ThreadingHTTPServer:
-    """Start a background health server on ``PORT`` (Render) or 10000."""
+    """Start a background health server on ``PORT`` (Render/Uppcoder) or 8000."""
     if port is None:
-        port = int(os.environ.get("PORT", "10000"))
+        port = int(os.environ.get("PORT", "8000"))
     server = ThreadingHTTPServer(("0.0.0.0", port), HealthRequestHandler)
     thread = threading.Thread(
         target=server.serve_forever,
