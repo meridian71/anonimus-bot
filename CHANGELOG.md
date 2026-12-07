@@ -56,7 +56,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   - Specialist replies via reply.
   - Bot forwards the answer to the questioner.
 - Deployment guidance:
-  - Recommended free always-on secure deployment: Oracle Cloud Always Free + Ubuntu + `systemd` + encrypted disk + root-only secrets.
+  - Recommended free no-credit-card always-on secure deployment: Uppcoder Spark + persistent encrypted disk + secrets + private app + minimal `QUESTIONERS_FILE`.
   - Dynamic questioner add/remove remains available from Telegram for group admins.
   - Persistent server data is minimized to numeric Telegram IDs; `BOT_TOKEN` stays in environment/secrets.
   - Optional self-hosted LanguageTool can keep spelling/punctuation correction inside your infrastructure.
@@ -67,6 +67,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   - Anonymity applies only between questioners.
   - Questioners must not see each other.
   - Questioners can be added or removed.
+- Replaced Oracle Cloud recommendation with **Uppcoder Spark** because Oracle registration requires credit card; Uppcoder Spark free tier has no card, no expiry, persistent database/disk, and always-on hosting.
 
 ### Fixed
 

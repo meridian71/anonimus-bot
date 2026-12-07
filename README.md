@@ -47,6 +47,29 @@ Text answers are checked for spelling and punctuation before delivery. The defau
 
 Answers can be text, voice messages, documents, photos, videos, audio, or forwarded files. Ordinary group communication and group participants' replies to each other are not forwarded to questioners; only replies to the bot's specific question messages are routed. Questioners can reply to a private answer with a clarification; it is forwarded to the group as a reply to the original answer.
 
+## Free no-credit-card deployment: Uppcoder Spark
+
+Free **Uppcoder Spark** is a permanently free tier: no expiry, no card, persistent database/disk, nightly backups, always-on hosting, encrypted disks, HTTPS address. It fits this bot's minimal persistent `questioners.json`.
+
+1. Register / sign up: `https://portal.uppcoder.com/`.
+2. Confirm email.
+3. **Billing → Available Plans → Spark → Start free**.
+4. Create a **Blank** Python app / stack.
+5. Deploy this repository.
+6. Run / start command: `python -m anonimus_bot`.
+7. Set secrets:
+   ```text
+   BOT_TOKEN=...
+   GROUP_ID=...
+   QUESTIONERS_FILE=data/questioners.json
+   QUESTIONER_IDS=
+   ADMIN_IDS=
+   LANGUAGE_TOOL_URL=https://api.languagetool.org/v2/check
+   ```
+8. Add the bot to the Telegram group as admin. Manage questioners from group with `/add_questioner`, `/remove_questioner`, `/list_questioners`.
+
+Official no-credit-card checklist: `https://portal.uppcoder.com/guides/free-app-hosting-no-credit-card`.
+
 ## Tests
 
 ```bash
