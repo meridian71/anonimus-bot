@@ -70,6 +70,27 @@ Free **Uppcoder Spark** is a permanently free tier: no expiry, no card, persiste
 
 Official no-credit-card checklist: `https://portal.uppcoder.com/guides/free-app-hosting-no-credit-card`.
 
+## Render Free keep-alive (sleep prevention, not persistence)
+
+This repository includes `.github/workflows/keep-alive.yml`, adapted from the reference GitHub Actions scheduler:
+
+- scheduled ping every **10 minutes**;
+- `workflow_dispatch`;
+- `GET /health`;
+- `RENDER_URL` repository variable pointing to the Render service root;
+- no secrets are printed.
+
+The bot exposes `GET /health` on `PORT` (or `10000`). On Render Free:
+
+1. Create a **Web Service** with plan **Free**.
+2. Build: `pip install -r requirements.txt`.
+3. Start: `python -m anonimus_bot`.
+4. Set `RENDER_URL=https://<app>.onrender.com` as a GitHub Actions repository **variable**, not in Git.
+5. Keep the workflow on the repository default branch.
+6. Set bot env vars in Render, including `BOT_TOKEN`, `GROUP_ID`, `QUESTIONERS_FILE`, etc.
+
+Render Free spins down after 15 idle minutes. Pings can reduce/avoid idle sleep while scheduled pings run. They do **not** prevent redeploys/random restarts, make the filesystem persistent, recover lost in-memory routing, or guarantee scheduling precision. `QUESTIONERS_FILE` on Render Free can lose added/removed questioners whenever local files are lost. Use paid persistent disk or external minimal numeric-ID storage for reliability. Free instance hours, monthly limits, and scheduled-workflow limits still apply.
+
 ## Tests
 
 ```bash

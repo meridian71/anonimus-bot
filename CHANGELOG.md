@@ -8,6 +8,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Render Free keep-alive support:
+  - Minimal `GET /health` HTTP server on `PORT` / `10000`.
+  - `.github/workflows/keep-alive.yml` scheduled ping every 10 minutes.
+  - `RENDER_URL` repository variable support.
+  - Keep-alive prevents idle sleep where pings run, but not ephemeral disk loss, random restarts, or scheduling guarantees.
 - Initial task requirements for an anonymous Telegram bot:
   - Two questioners who do not know each other and must not.
   - Group containing the user, the specialist, and the director.

@@ -9,6 +9,7 @@ import os
 from .bot import AnonimusBot
 from .config import Config
 from .corrector import LanguageToolCorrector
+from .health import start_health_server, stop_health_server
 from .store import QuestionerStore
 from .telegram import TelegramAPI
 
@@ -24,17 +25,21 @@ async def main() -> None:
         ids=config.initial_questioner_ids,
     )
 
-    async with TelegramAPI(config.bot_token) as api:
-        bot = AnonimusBot(
-            api=api,
-            group_id=config.group_id,
-            questioners=questioners,
-            admin_ids=config.admin_ids,
-            corrector=LanguageToolCorrector(
-                url=os.environ.get("LANGUAGE_TOOL_URL", "https://api.languagetool.org/v2/check"),
-            ),
-        )
-        await bot.run()
+    health_server = start_health_server()
+    try:
+        async with TelegramAPI(config.bot_token) as api:
+            bot = AnonimusBot(
+                api=api,
+                group_id=config.group_id,
+                questioners=questioners,
+                admin_ids=config.admin_ids,
+                corrector=LanguageToolCorrector(
+                    url=os.environ.get("LANGUAGE_TOOL_URL", "https://api.languagetool.org/v2/check"),
+                ),
+            )
+            await bot.run()
+    finally:
+        stop_health_server(health_server)
 
 
 if __name__ == "__main__":
