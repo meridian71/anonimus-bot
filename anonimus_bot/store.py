@@ -16,8 +16,6 @@ class Thread:
 
     group_message_id: int
     asker_id: int
-    asker_name: str
-    question: str
 
 
 @dataclass(frozen=True)

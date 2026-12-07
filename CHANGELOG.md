@@ -34,8 +34,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   - Answer recipients receive answers in private from the bot.
   - Bot display name is set to `Виктория Викторовна`.
   - Questioners can reply to a received answer; clarification is forwarded to the group as a reply to the original answer.
+- Data minimization:
+  - Persistent roster contains Telegram user IDs only.
+  - In-flight mapping contains message IDs + asker ID only.
+  - Question and answer contents are not written to bot logs or persistent bot storage.
+  - Bot token remains in environment/secrets, not repository.
 - Anonymity model:
-  - Anonymity applies only between questioners.
   - Questioners must not see each other.
   - All group members see the author of the question.
   - Questioners can be added or removed.
@@ -46,7 +50,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   - Independent proofs of correctness.
   - Rewritten prompt and its execution.
 - Anonymous bot solution design:
-  - Bot saves the question.
+  - Bot saves only minimal in-flight routing IDs.
+  - Bot does not persist question/answer contents in its own storage.
   - Bot forwards the question to the group.
   - Specialist replies via reply.
   - Bot forwards the answer to the questioner.

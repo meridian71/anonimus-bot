@@ -7,7 +7,6 @@ import logging
 from typing import Any
 
 from .corrector import AnswerCorrector, NoopCorrector
-from .formatting import author_display, extract_text
 from .store import AnswerLink, AnswerStore, QuestionerStore, Thread, ThreadStore
 from .telegram import TelegramAPI, TelegramAPIError
 
@@ -129,9 +128,6 @@ class AnonimusBot:
         except (KeyError, TypeError, ValueError):
             return
 
-        question = extract_text(message)
-        asker_name = author_display(user)
-
         try:
             sent = await self.api.forward_message(
                 chat_id=self.group_id,
@@ -156,8 +152,6 @@ class AnonimusBot:
             Thread(
                 group_message_id=group_message_id,
                 asker_id=asker_id,
-                asker_name=asker_name,
-                question=question,
             )
         )
 

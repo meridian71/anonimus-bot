@@ -61,8 +61,6 @@ class ThreadStoreTests(unittest.TestCase):
             Thread(
                 group_message_id=10,
                 asker_id=5,
-                asker_name="user",
-                question="hi",
             )
         )
         self.assertEqual(len(threads), 1)
