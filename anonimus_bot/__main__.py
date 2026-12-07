@@ -14,7 +14,17 @@ from .store import QuestionerStore
 from .telegram import TelegramAPI
 
 
+def _load_dotenv() -> None:
+    """Load a local .env file when python-dotenv is available."""
+    try:
+        from dotenv import load_dotenv
+    except ImportError:
+        return
+    load_dotenv()
+
+
 async def main() -> None:
+    _load_dotenv()
     logging.basicConfig(
         level=logging.INFO,
         format="%(asctime)s %(levelname)s %(name)s: %(message)s",

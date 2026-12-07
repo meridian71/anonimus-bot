@@ -5,11 +5,11 @@ Anonymous Q&A bot for Telegram. Questioners ask in private; the bot saves each q
 ## Requirements
 
 - Python 3.10+
-- `httpx` (`pip install -r requirements.txt`)
+- `httpx`, `python-dotenv` (`pip install -r requirements.txt`)
 
 ## Configuration
 
-Copy `.env.example` to `.env` or export environment variables:
+Copy `.env.example` to `.env` and fill in real values. The bot loads `.env` automatically; exported environment variables still work and take priority.
 
 ```bash
 BOT_TOKEN=...        # from BotFather
