@@ -125,32 +125,22 @@ class AnonimusBot:
             if user_id in self.superadmin_ids:
                 await self.api.send_message(
                     chat_id=user_id,
-                    text=(
-                        "Привет, суперадмин. Я бот Fin.\n"
-                        "Буду присылать сюда сообщения из группы.\n\n"
-                        "Команды:\n"
-                        "/add_questioner <id>\n"
-                        "/remove_questioner <id>\n"
-                        "/list_questioners"
-                    ),
+                    text="Привет, суперадмин. Я бот Fin.\nБуду присылать сюда сообщения из группы.",
+                    reply_markup=_admin_keyboard(),
                 )
                 return
             if await self.is_admin(user_id):
                 await self.api.send_message(
                     chat_id=user_id,
-                    text=(
-                        "Привет. Вы админ бота Fin.\n\n"
-                        "Команды:\n"
-                        "/add_questioner <id>\n"
-                        "/remove_questioner <id>\n"
-                        "/list_questioners"
-                    ),
+                    text="Привет. Вы админ бота Fin.",
+                    reply_markup=_admin_keyboard(),
                 )
                 return
             if user_id in self.questioners:
                 await self.api.send_message(
                     chat_id=user_id,
                     text="Привет. Напишите ваш вопрос, и я передам его в группу.",
+                    reply_markup={"remove_keyboard": True},
                 )
                 return
             return
@@ -434,6 +424,17 @@ class AnonimusBot:
         except TelegramAPIError:
             return False
         return any(int((a.get("user") or {}).get("id", -1)) == user_id for a in admins)
+
+
+def _admin_keyboard() -> dict[str, Any]:
+    """Reply keyboard with admin commands (shown only to admin/superadmin)."""
+    return {
+        "keyboard": [
+            [{"text": "/list_questioners"}],
+            [{"text": "/add_questioner"}, {"text": "/remove_questioner"}],
+        ],
+        "resize_keyboard": True,
+    }
 
 
 def _has_visible_content(message: dict[str, Any]) -> bool:
