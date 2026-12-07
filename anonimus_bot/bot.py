@@ -120,6 +120,28 @@ class AnonimusBot:
         except (KeyError, TypeError, ValueError):
             return
 
+        text = message.get("text") or ""
+        if isinstance(text, str) and text.startswith("/start"):
+            if user_id in self.superadmin_ids:
+                await self.api.send_message(
+                    chat_id=user_id,
+                    text="Привет, суперадмин. Я бот Виктория Викторовна. Буду присылать сюда сообщения из группы.",
+                )
+                return
+            if await self.is_admin(user_id):
+                await self.api.send_message(
+                    chat_id=user_id,
+                    text="Привет. Вы админ бота Виктория Викторовна.",
+                )
+                return
+            if user_id in self.questioners:
+                await self.api.send_message(
+                    chat_id=user_id,
+                    text="Привет. Напишите ваш вопрос, и я передам его в группу.",
+                )
+                return
+            return
+
         if user_id not in self.questioners:
             return
 
