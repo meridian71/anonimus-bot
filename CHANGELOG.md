@@ -17,6 +17,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   - `copyMessage`, fallback `forwardMessage`; failures are sanitized and do not block normal routing.
   - Superadmins receive group messages, not private messages; no extra content persistence/logging.
   - Superadmins have admin rights for `/add_questioner`, `/remove_questioner`, `/list_questioners`.
+- Admin/superadmin UX:
+  - `/start` greeting in private chat.
+  - Admin commands work in private chat (not only in group): `/add_questioner`, `/remove_questioner`, `/list_questioners`.
+  - Admin/superadmin get reply-keyboard buttons for commands; questioners/others do not.
+  - Unknown private users are ignored (only admins/superadmins/questioners can use the bot).
+- Runtime/deploy:
+  - `.env` auto-loaded via `python-dotenv` (env vars still take priority).
+  - `app.py` and `startup-app.sh` for Uppcoder/host startup.
+  - Health server default port `8000` (`PORT` env supported).
+  - `httpx`/`httpcore` logs set to WARNING to avoid leaking bot token in request URLs.
 - Render Free keep-alive support:
   - Minimal `GET /health` HTTP server on `PORT` / `10000`.
   - `.github/workflows/keep-alive.yml` scheduled ping every 10 minutes.
@@ -46,7 +56,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   - Text answers are checked for spelling and punctuation before delivery.
   - `LANGUAGE_TOOL_URL` can point to a self-hosted LanguageTool server.
   - Answer recipients receive answers in private from the bot.
-  - Bot display name is set to `Виктория Викторовна`.
+  - Bot display name is set to `Fin`.
   - Questioners can reply to a received answer; clarification is forwarded to the group as a reply to the original answer.
 - Data minimization:
   - Persistent roster contains Telegram user IDs only.

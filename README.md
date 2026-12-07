@@ -20,7 +20,7 @@ SUPERADMIN_IDS=...   # comma-separated IDs receiving every group message + admin
 QUESTIONERS_FILE=data/questioners.json
 ```
 
-The bot must be a group admin able to read messages and send messages. Long polling is used; no webhook is configured. Group participants can talk to each other; only replies to a bot's question message are routed to questioners. The bot tries to set its display name to `Виктория Викторовна`.
+The bot must be a group admin able to read messages and send messages. Long polling is used; no webhook is configured. Group participants can talk to each other; only replies to a bot's question message are routed to questioners. The bot tries to set its display name to `Fin`.
 
 ## Run
 
