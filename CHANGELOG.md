@@ -96,7 +96,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
-- None.
+- `keep-alive.yml` no longer fails when `RENDER_URL` is not configured (skips cleanly); the bot is deployed on Uppcoder, so Render keep-alive is optional.
 
 ## [0.1.0] - 2026-12-06
 
