@@ -3,6 +3,8 @@ name: Keep Render awake
 # Render Free goes to sleep after 15 minutes without incoming HTTP requests.
 # Long polling uses outgoing Telegram requests and does not keep it awake.
 # A ping every 10 minutes reduces idle sleep; it does not make disk persistent.
+# This bot is deployed on Uppcoder (always-on), so this workflow is only needed
+# when a Render deployment is used and RENDER_URL is configured.
 on:
   schedule:
     - cron: '*/10 * * * *'
@@ -17,8 +19,8 @@ jobs:
           RENDER_URL: ${{ vars.RENDER_URL }}
         run: |
           if [ -z "$RENDER_URL" ]; then
-            echo "RENDER_URL is not set" >&2
-            exit 1
+            echo "RENDER_URL is not set; skipping (no Render deployment configured)."
+            exit 0
           fi
           curl -fsS --retry 2 --max-time 30 "${RENDER_URL%/}/health" -o /dev/null
           echo "Keep-alive ping OK: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
